@@ -8,21 +8,16 @@
 - [x] title
 - [x] body, script module, `/src/main.ts`
 
-### rect
-
-- [x] div with `rect` class
-- [x] size 150px, white
-
 ### overlay
 
 - [x] div with `overlay` class
 - [x] style for black screen, opaque, text in center - "PRESS START"
 - [x] ts file with logic to run main function after button is clicked
-- [x] write it so it can start function in main, itself beeing in `src/lib/press-start.ts`
+- [x] write it so it can start function in main, itself beeing in `atari-monk-engine/press-start.ts`
 
 ### canvas
 
 - [x] add canvas element to html
 - [x] add style
-- [x] add helper functions to get it in main
-- [x] make sure it can be used with adaptive-canvas from engine
+- [x] add engine helper functions to get canvas and its container for main
+- [x] make sure it can be used with canvas-observer from engine

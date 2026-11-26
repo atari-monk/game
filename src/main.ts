@@ -1,10 +1,13 @@
 import "./style.css";
 
-import { pressStart } from "./lib/press-start";
-import { getGameElements } from "./lib/canvas-helper";
-import { observeContainer } from "atari-monk-engine";
 import { startGameLoop } from "./game/game-loop";
-import { enterFullscreen } from "./lib/fullscreen";
+
+import {
+  getGameElements,
+  observeCanvas,
+  pressStart,
+  enterFullscreen,
+} from "atari-monk-engine";
 
 async function main(): Promise<void> {
   const { canvas, container } = getGameElements();
@@ -14,11 +17,13 @@ async function main(): Promise<void> {
 
   await enterFullscreen(container);
 
-  observeContainer(canvas, container);
-
-  startGameLoop(canvas, ctx);
+  observeCanvas(canvas, (dimensions) => {
+    console.log("Canvas resized:", dimensions);
+  });
 
   console.log("Game is starting");
+
+  startGameLoop(canvas, ctx);
 }
 
 pressStart({ main });
